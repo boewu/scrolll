@@ -1,0 +1,225 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+  color: #d4c4a8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1;
+  transition: opacity 0.6s ease;
+}
+
+#loading.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-panel {
+  width: min(520px, 92vw);
+  max-height: 85vh;
+  padding: 1.5rem;
+  border: 1px solid rgba(212, 196, 168, 0.15);
+  background: rgba(10, 10, 10, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#loading-log {
+  margin: 0;
+  padding: 0.75rem;
+  min-height: 8rem;
+  max-height: 14rem;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(212, 196, 168, 0.1);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: rgba(212, 196, 168, 0.75);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+#loading-status {
+  font-size: 0.8rem;
+  color: #d4c4a8;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+#loading-stages {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.loading-stage {
+  display: grid;
+  grid-template-columns: 1rem 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.72rem;
+  color: rgba(212, 196, 168, 0.35);
+}
+
+.loading-stage.active {
+  color: #d4c4a8;
+}
+
+.loading-stage.done {
+  color: rgba(212, 196, 168, 0.65);
+}
+
+.loading-stage .dot {
+  text-align: center;
+}
+
+.loading-stage .stage-ms {
+  color: rgba(212, 196, 168, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+#loading-error {
+  font-size: 0.75rem;
+  color: #ff8a80;
+  line-height: 1.4;
+}
+
+#controls {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  width: min(240px, calc(100vw - 2rem));
+  padding: 1.6rem 1rem 0.9rem;
+  display: grid;
+  gap: 0.85rem;
+  border: 1px solid rgba(212, 196, 168, 0.15);
+  background: rgba(8, 8, 8, 0.85);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease;
+}
+
+#controls.hidden {
+  display: none;
+}
+
+.controls-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(212, 196, 168, 0.55);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.controls-close:hover {
+  color: rgba(212, 196, 168, 0.95);
+  background: rgba(212, 196, 168, 0.1);
+}
+
+.controls-open {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid rgba(212, 196, 168, 0.15);
+  border-radius: 2px;
+  background: rgba(8, 8, 8, 0.85);
+  backdrop-filter: blur(6px);
+  color: rgba(212, 196, 168, 0.7);
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.controls-open:hover {
+  color: rgba(212, 196, 168, 0.95);
+  background: rgba(212, 196, 168, 0.1);
+  border-color: rgba(212, 196, 168, 0.35);
+}
+
+.controls-open.hidden {
+  display: none;
+}
+
+.control {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: rgba(212, 196, 168, 0.85);
+}
+
+.control-label output {
+  color: rgba(212, 196, 168, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+#controls input[type="range"] {
+  width: 100%;
+  accent-color: #d4c4a8;
+  cursor: pointer;
+}
+
+.control-button {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(212, 196, 168, 0.2);
+  border-radius: 2px;
+  background: rgba(212, 196, 168, 0.08);
+  color: rgba(212, 196, 168, 0.9);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.control-button:hover {
+  background: rgba(212, 196, 168, 0.14);
+  border-color: rgba(212, 196, 168, 0.35);
+}
+
+.control-button[aria-pressed="false"] {
+  color: rgba(212, 196, 168, 0.65);
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scrolll — 人面桃花</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <div id="loading">
+      <div class="loading-panel">
+        <p id="loading-status">Starting…</p>
+        <div id="loading-stages"></div>
+        <pre id="loading-log" aria-live="polite"></pre>
+        <p id="loading-error" hidden></p>
+      </div>
+    </div>
+    <canvas id="canvas"></canvas>
+    <div id="controls">
+      <button type="button" id="controls-close" class="controls-close" aria-label="Close controls">
+        ×
+      </button>
+      <label class="control">
+        <span class="control-label">Extrusion <output id="extrusion-value">0.000</output></span>
+        <input
+          id="extrusion-slider"
+          type="range"
+          min="0"
+          max="0.15"
+          step="0.005"
+          value="0"
+        />
+      </label>
+      <label class="control">
+        <span class="control-label">Scroll speed <output id="speed-value">0.12</output></span>
+        <input
+          id="speed-slider"
+          type="range"
+          min="0"
+          max="8"
+          step="0.1"
+          value="0.12"
+        />
+      </label>
+      <button
+        type="button"
+        id="toggle-bezier-points"
+        class="control-button"
+        aria-pressed="true"
+      >
+        Hide bezier points
+      </button>
+    </div>
+    <button
+      type="button"
+      id="controls-open"
+      class="controls-open hidden"
+      aria-label="Open controls"
+    >
+      ☰
+    </button>
+    <script type="module" src="/scripts/main.js"></script>
+  </body>
+</html>
